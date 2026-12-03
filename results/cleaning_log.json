@@ -1,0 +1,8 @@
+{
+  "raw_rows": 801320,
+  "after_full_market_only": 760487,
+  "after_bulk_sales_removed": 720933,
+  "after_price_range": 711923,
+  "final_rows": 711923,
+  "index_reference_month": "2026-09"
+}
