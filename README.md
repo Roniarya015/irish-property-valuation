@@ -19,7 +19,7 @@ Tested on **54,777 sales from the last 12 months** (Aug 2025 – Aug 2026). The 
 
 **Price ranges:** every estimate comes with an 80% range calibrated on a separate period (split conformal prediction). On the test year it covers **81.0%** of sales, which is close to the 80% target.
 
-### Why the public model is less accurate than my internship model (9.4%)
+### Why the public model is less accurate than my internship model (9.6%)
 
 The register records the price, address, date and whether the home is new. It does **not** record bedrooms, floor area or property type, and those are what separate a 1-bed apartment from a 4-bed house on the same street. My internship model got them by matching sales to property listings, which aren't public. With public data alone, location and timing are most of what's left, so ~18% is a realistic result for this information.
 
@@ -32,7 +32,7 @@ The most useful feature is the **median price of nearby sales**. It's also the e
 
 Everything else is identical: the model, the split and the other features. The leaky version looks better on every metric, with a median error of 15.2% instead of 17.7% and 6 points more estimates within 10%. **None of that improvement would exist in real use**, because on the day of a valuation the future sales and the sale price aren't known yet. The damage is largest for small areas like a single street, where one sale's own price moves the median a lot.
 
-I caught this kind of bug in my internship model before its results were reported. This repository makes the effect visible and measurable.
+In my internship model, leakage was suspected, so I tested three possible sources. The extra columns and shared locations made almost no difference; testing on random sales instead of the most recent year did. This repository makes that kind of effect visible and measurable.
 
 ## Method
 
